@@ -29,7 +29,20 @@ class Value:
 
         total = self.data + other.data
         parents = (self,other)
-        return Value(data=total,operation="+",parents=parents)
+        output = Value(total,operation="+",parents=parents)
+
+
+        # Internal backward propagation function.
+        # Gradient of the parent nodes(ie. self and other) will have the same value as the output gradient as
+        # addition only offsets the function and does not scale up or down like multiplication and division     
+        def _backward():
+            self.grad += 1.0*output.grad
+            other.grad += 1.0*output.grad
+
+        #We don't run the _backward function yet
+        #We call it from the 'master' backward function
+        output._backward = _backward
+        return output
 
     def __neg__(self):
         #Uses the same backward propagation engine from the __mul__ method
