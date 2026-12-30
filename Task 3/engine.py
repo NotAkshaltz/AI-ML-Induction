@@ -20,7 +20,18 @@ class Value:
         #self,other are instances of the Value Class
         product = self.data * other.data
         parents = (self,other)
-        return Value(data=product,operation='*',parents=parents)
+        output = Value(data=product,operation='*',parents=parents)
+
+        #Setting the gradient of the two parent nodes (self,other) using chain rule
+        def _backward():
+            self.grad += output.grad * other.data
+            other.grad += output.grad * self.data
+
+        #We don't run the _backward function yet
+        #We call it from the 'master' backward function
+        output._backward = _backward
+        return output
+
 
     def __add__(self, other):
         #Covers cases where the other number added with the Value instance is a constant number
