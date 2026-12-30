@@ -5,6 +5,8 @@ class Value:
         self.data = float(data)
         self._parents = set(parents)
         self._operation = operation
+
+        #Default backward function is set to None with a anonymous function
         self._backward = lambda: None
         self.grad = grad
 
@@ -59,5 +61,35 @@ class Value:
         #Uses the same backward propagation engine from the __mul__ method
         return self * -1
 
+    def __pow__(self,other):
 
+        #Verified the 'other' variable is either a integer or a float
+        assert isinstance(other,(int,float))
+
+        value = self.data**other
+        output = Value(data=value,operation='exp',parents=(self,))
+
+        def _backward():
+            self.grad += output.grad * (other * (self.data**(other-1)))
+
+        output._backward = _backward
+        return output
+
+    def __radd__(self, other):
+        return self + other
+
+    def __rmul__(self, other):
+        return self * other
+
+    def __sub__(self, other):
+        return self + (-other)
+
+    def __rsub__(self, other):
+        return other + (-self)
+
+    def __truediv__(self, other):
+        return self * (other ** -1)
+
+    def __rtruediv__(self, other):
+        return other * (self ** -1)
 
