@@ -1,3 +1,5 @@
+import math
+
 class Value:
 
     def __init__(self,data,operation='',parents = (),grad = 0.0):
@@ -33,7 +35,6 @@ class Value:
         #We call it from the 'master' backward function
         output._backward = _backward
         return output
-
 
     def __add__(self, other):
         #Covers cases where the other number added with the Value instance is a constant number
@@ -92,4 +93,17 @@ class Value:
 
     def __rtruediv__(self, other):
         return other * (self ** -1)
+
+    def tanh(self):
+        value = math.tanh(self.data)
+        output = Value(data = value,operation="tanh",parents=(self,))
+
+        def _backward():
+            self.grad += output.grad * (1-(value**2))
+
+        output._backward = _backward
+        return output
+
+
+
 
