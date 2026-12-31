@@ -23,3 +23,26 @@ class Layer:
         return output
 
 
+class MLP:
+
+    def __init__(self,input_count,layer_sizes: list[int]):
+
+        #Stores Layer objects
+        self.layers = []
+
+        for i in range(len(layer_sizes)):
+            self.layers.append(Layer(input_count,layer_sizes[i]))
+            input_count = layer_sizes[i]
+
+
+    def __call__(self,inputs):
+        '''Runs a forward pass through all the layers , feeding each layer's output into the input of the next layer'''
+
+        output = []
+
+        for layer in self.layers:
+            output = layer(inputs)
+            inputs = output
+
+        return output
+
