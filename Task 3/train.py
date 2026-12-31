@@ -1,9 +1,9 @@
 import nn
 
-x_train = #TODO
-y_train = #TODO
-x_test = #TODO
-y_test = #TODO
+x_train = [] #TODO
+y_train = [] #TODO
+x_test = [] #TODO
+y_test = [] #TODO
 
 epoch = 200
 alpha = 0.1 #Learning Rate
