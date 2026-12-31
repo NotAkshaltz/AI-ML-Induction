@@ -54,6 +54,9 @@ class MLP:
             output = layer(inputs)
             inputs = output
 
+        
+        if len(output) == 1:
+            return output[0]
         return output
 
     def parameters(self):
@@ -61,6 +64,6 @@ class MLP:
 
         for layer in self.layers:
             parameters.extend(layer.parameters())
-            
+
         return parameters
 
