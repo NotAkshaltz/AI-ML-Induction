@@ -94,6 +94,8 @@ class Value:
     def __rtruediv__(self, other):
         return other * (self ** -1)
 
+
+    #tanh activation function
     def tanh(self):
         value = math.tanh(self.data)
         output = Value(data = value,operation="tanh",parents=(self,))
@@ -104,6 +106,30 @@ class Value:
         output._backward = _backward
         return output
 
+    #Master backward propagation function from the very last node
+    def backward(self):
+        self.grad = 1.0
+        parents = topo(self)
+        for parent in parents:
+            parent._backward()
 
 
+
+#Topological Sorting algorithm
+#AI Disclaimer! - Ai has been used for understanding and partially developing the topological sorting algorithm.
+def topo(root: "Value"):
+    assert isinstance(root,Value), "\'root\' must be a Value instance"
+    explored = set()
+    order = []
+
+    def dfs(node: "Value"):
+        if node not in explored:
+            explored.add(node)
+            for parent in node._parents:
+                dfs(parent)
+            order.append(node)
+    
+    dfs(root)
+    order.reverse()
+    return order
 
