@@ -13,6 +13,9 @@ class Neuron:
 
         return sum.tanh()
 
+    def parameters(self):
+        return self.weights + [self.bias]
+
 class Layer:
 
     def  __init__(self,count_in,count_neurons):
@@ -22,6 +25,13 @@ class Layer:
         output = [neuron(inputs) for neuron in self.neurons]
         return output
 
+    def parameters(self):
+        parameters = []
+
+        for neuron in self.neurons:
+            parameters.extend(neuron.parameters())
+
+        return parameters
 
 class MLP:
 
@@ -45,4 +55,12 @@ class MLP:
             inputs = output
 
         return output
+
+    def parameters(self):
+        parameters = []
+
+        for layer in self.layers:
+            parameters.extend(layer.parameters())
+            
+        return parameters
 
