@@ -1,7 +1,7 @@
 import nn
 import csv
 import random
-import math
+import matplotlib.pyplot as plt
 import statistics
 
 #Change the shuffling order to see varying results
@@ -46,7 +46,6 @@ x_test = [row[0] for row in data[count:]]
 y_train = [row[1] for row in data[:count]]
 y_test = [row[1] for row in data[count:]]
 
-print(x_train)
 
 #Standardising the data so that the activation function doesn't get saturated
 for column in range(len(features)):
@@ -82,11 +81,13 @@ model = nn.MLP(len(features),[4,4,1])
 
 
 
+losses = []
 for i in range(epoch):
 
     prediction = [model(x) for x in x_train]
     error = loss(prediction,y_train)
     print(f"Current Error: {error}")
+    losses.append(error.data)
 
     error.backward()
 
@@ -116,3 +117,14 @@ for i in range(len(prediction)):
 accuracy = (count/len(y_test))*100
 
 print(f"Accuracy is {accuracy} %")
+
+
+
+#Plotting loss vs epoch graph
+plt.plot(range(len(losses)),losses)
+plt.xlabel("Epochs")
+plt.ylabel(f"Loss (Mean Squared Error)")
+plt.title("Training Loss vs. Epochs")
+plt.grid(True)
+plt.savefig("loss_curve.png")
+plt.show()
