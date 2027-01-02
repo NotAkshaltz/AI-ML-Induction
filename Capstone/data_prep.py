@@ -145,5 +145,14 @@ data['home_only_5_points'] = home_only_5_points
 data['away_only_5_points'] = away_only_5_points
 data['h2h_home_points'] = h2h_home_points
 data = data.dropna().reset_index(drop=True)
+
+final_cols = [
+    'Season', 'Date', 'HomeTeam', 'AwayTeam',
+    'home_5_points', 'away_5_points',
+    'home_5_goals_scored', 'away_5_goals_scored',
+    'home_only_5_points', 'away_only_5_points',
+    'h2h_home_points', 'FTR', 'B365H', 'B365D', 'B365A'
+]
+data = data[final_cols]
 data.to_csv("premier_league_data/filtered_data.csv",index=False)
 
