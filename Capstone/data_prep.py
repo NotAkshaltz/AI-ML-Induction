@@ -19,9 +19,13 @@ data = data[keep_columns]
 data = data.dropna()
 history = {}
 history_goals = {}
+history_home_only_5 = {}
+history_away_only_5 = {}
 
 home_5_points=[]
 away_5_points=[]
+home_only_5_points = []
+away_only_5_points = []
 home_5_goals_scored = []
 away_5_goals_scored = []
 
@@ -79,12 +83,47 @@ for index,row in data.iterrows():
         away_5_goals_scored.append(None)
 
     history_goals[away].append(away_goals)
+
+
+    if home not in history_home_only_5:
+        history_home_only_5[home] = []
+    if away not in history_away_only_5:
+        history_away_only_5[away] = []
+
+
+    if len(history_home_only_5[home]) >= 5:
+        home_only_5_points.append(statistics.mean(history_home_only_5[home][-5:]))
+    else:
+        home_only_5_points.append(None)
+
+
+    if len(history_away_only_5[away]) >= 5:
+        away_only_5_points.append(statistics.mean(history_away_only_5[away][-5:]))
+    else:
+        away_only_5_points.append(None)
+
+    
+    if FTR == 'A':
+        history_away_only_5[away].append(3)
+        history_home_only_5[home].append(0)
+    elif FTR == 'D':
+        history_away_only_5[away].append(1)
+        history_home_only_5[home].append(1)
+    elif FTR == 'H':
+        history_away_only_5[away].append(0)
+        history_home_only_5[home].append(3)
+
+
+    
+
     
 
 data['home_5_points'] = home_5_points
 data['away_5_points'] = away_5_points
 data['home_5_goals_scored'] = home_5_goals_scored
 data['away_5_goals_scored'] = away_5_goals_scored
+data['home_only_5_points'] = home_only_5_points
+data['away_only_5_points'] = away_only_5_points
 data = data.dropna().reset_index(drop=True)
 data.to_csv("premier_league_data/filtered_data.csv",index=False)
 
