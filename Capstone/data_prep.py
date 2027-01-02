@@ -115,13 +115,15 @@ for index,row in data.iterrows():
         history_away_only_5[away].append(0)
         history_home_only_5[home].append(3)
 
-    if [(home,away)] not in history_h2h:
+    if (home,away) not in history_h2h:
         history_h2h[(home, away)] = []
         history_h2h[(away, home)] = []
 
     #Note: Here we only check if its greater than or equal to 1 since two epl teams only play against each other twice in a season
     if len(history_h2h[(home, away)]) >= 1:
-        h2h_home_points.append(statistics.mean(history_h2h[(home,away)][-5:1]))
+        h2h_home_points.append(statistics.mean(history_h2h[(home,away)][-5:]))
+    else:
+        h2h_home_points.append(1.0)
 
     if FTR == "H":
         history_h2h[(home, away)].append(3)
