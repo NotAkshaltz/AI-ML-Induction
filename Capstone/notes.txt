@@ -1,0 +1,3 @@
+home_5_points = Average points scored by the home team over the last 5 matches
+away_5_points = Average points scored by the away team over the last 5 matches
+home_5_goals_scored = Overall goals scored by the home team over the last 5 matches
